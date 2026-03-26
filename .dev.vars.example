@@ -1,0 +1,5 @@
+MPP_SECRET_KEY=replace-with-a-stable-random-secret
+MEGAETH_SETTLEMENT_PRIVATE_KEY=0xyoursettlementprivatekey
+MEGAETH_RECIPIENT_ADDRESS=0xyoursettlementwalletaddress
+MEGAETH_RPC_URL=https://mainnet.megaeth.com/rpc
+MEGAETH_SUBMISSION_MODE=realtime

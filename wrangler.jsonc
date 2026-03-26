@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "example-mega-mpp-cf",
+  "compatibility_date": "2026-03-26",
+  "main": "./worker/index.ts",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "mpp-rabbit.mega.favo.tools",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CHARGE_STORE",
+        "class_name": "ChargeStoreDurableObject"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ChargeStoreDurableObject"]
+    }
+  ]
+}

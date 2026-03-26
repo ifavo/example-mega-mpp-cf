@@ -1,0 +1,42 @@
+{
+  "name": "example-mega-mpp-cf",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build && node -e \"require('node:fs').rmSync('dist/example_mega_mpp_cf/.dev.vars',{force:true})\"",
+    "preview": "npm run build && vite preview",
+    "deploy": "npm run build && wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:frontend && npm run test:worker",
+    "test:frontend": "vitest run --config vitest.config.ts",
+    "test:worker": "vitest run --config vitest.worker.config.ts"
+  },
+  "dependencies": {
+    "@moldy/mega-mpp-sdk": "0.2.1",
+    "@tanstack/react-query": "5.95.2",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "viem": "2.47.6"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.30.1",
+    "@cloudflare/vitest-pool-workers": "0.13.4",
+    "@cloudflare/workers-types": "4.20260317.1",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@types/node": "24.10.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.1",
+    "jsdom": "29.0.1",
+    "typescript": "6.0.2",
+    "vite": "8.0.3",
+    "vitest": "4.1.1",
+    "wrangler": "4.77.0"
+  }
+}
